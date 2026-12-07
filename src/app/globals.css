@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+:root {
+  /* Mid-tone Brand Palette: Warm Ash Slate & Dusk Charcoal (neither overly bright nor pitch dark) */
+  --bg-canvas: #e5e3dc;
+  --bg-surface: #d8d5cc;
+  --bg-surface-soft: #dedbd3;
+  --bg-elevated: #2a2d2b;
+  --bg-band-mid: #363d3a;
+  --ink-primary: #1e201f;
+  --ink-on-dark: #eceae4;
+  --ink-muted: #555855;
+  --ink-muted-dark: #b6b9b4;
+  --accent-brand: #c95b34;
+  --accent-brand-hover: #b34d29;
+  --accent-tech: #3b7a75;
+  --accent-ochre: #c88e2e;
+  --border-hairline: rgba(30, 32, 31, 0.14);
+  --border-dark: rgba(236, 234, 228, 0.14);
+  --font-display: "Space Grotesk";
+  --font-sans: "Be Vietnam Pro";
+  --font-mono: "JetBrains Mono";
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-primary);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono), monospace;
+}
+
+/* Equal left and right content edges */
+.wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.2vw, 3rem);
+}
+
+/* Quiet micro-interactions */
+.card-lift {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+}
+
+.btn-tactile {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.btn-tactile:hover {
+  transform: translateY(-1px);
+}
+
+.btn-tactile:active {
+  transform: translateY(1px);
+}
+
+/* Subtle hero entrance */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-enter {
+  animation: heroEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Diagram signal pulse */
+@keyframes flowPulse {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.diagram-pulse {
+  stroke-dasharray: 6 6;
+  animation: flowPulse 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-enter,
+  .diagram-pulse {
+    animation: none !important;
+  }
+  .card-lift,
+  .btn-tactile {
+    transition: none !important;
+  }
+}
